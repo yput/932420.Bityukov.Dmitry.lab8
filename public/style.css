@@ -1,0 +1,284 @@
+:root {
+  --blue: #3498db;
+  --green: #2ecc71;
+  --red: #e74c3c;
+  --gray: #cccccc;
+  --light: #f4f4f4;
+  --dark: #333333;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--light);
+  color: var(--dark);
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 15px;
+}
+
+header {
+  background: var(--blue);
+  color: var(--white);
+  padding: 15px;
+  text-align: center;
+}
+
+.tabs {
+  display: flex;
+  gap: 5px;
+  border-bottom: 2px solid var(--gray);
+  margin-bottom: 15px;
+}
+
+.tab-btn {
+  padding: 8px 14px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: #555555;
+}
+
+.tab-btn.active {
+  color: var(--blue);
+  border-bottom: 2px solid var(--blue);
+  font-weight: bold;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.card {
+  flex: 1;
+  min-width: 200px;
+  background: var(--white);
+  border: 1px solid var(--gray);
+  padding: 15px;
+}
+
+.card h3 {
+  font-size: 14px;
+  color: #666666;
+  margin-bottom: 5px;
+}
+
+.card p {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.card.income {
+  border-left: 4px solid var(--green);
+}
+
+.card.expense {
+  border-left: 4px solid var(--red);
+}
+
+.card.balance {
+  border-left: 4px solid var(--blue);
+}
+
+h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bar-row__label {
+  width: 100px;
+  font-size: 14px;
+  text-align: right;
+  color: #666666;
+}
+
+.bar-row__track {
+  flex: 1;
+  height: 22px;
+  background: #dddddd;
+}
+
+.bar-row__fill {
+  height: 100%;
+  background: var(--red);
+  color: var(--white);
+  font-size: 12px;
+  line-height: 22px;
+  padding-left: 6px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.filters input,
+.filters select {
+  padding: 6px;
+  border: 1px solid var(--gray);
+}
+
+button {
+  padding: 7px 12px;
+  border: 1px solid var(--gray);
+  background: #eeeeee;
+  cursor: pointer;
+}
+
+#btn-add {
+  background: var(--blue);
+  color: var(--white);
+  border: none;
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+}
+
+th,
+td {
+  border: 1px solid var(--gray);
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background: #eeeeee;
+}
+
+.amount.income {
+  color: var(--green);
+}
+
+.amount.expense {
+  color: var(--red);
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal {
+  background: var(--white);
+  padding: 20px;
+  width: 100%;
+  max-width: 450px;
+  border: 1px solid var(--gray);
+}
+
+.modal h2 {
+  margin-bottom: 10px;
+}
+
+.modal label {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.modal input,
+.modal select,
+.modal textarea {
+  width: 100%;
+  padding: 6px;
+  margin-top: 4px;
+  border: 1px solid var(--gray);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.modal-actions button[type="submit"] {
+  background: var(--green);
+  color: var(--white);
+  border: none;
+}
+
+@media (max-width: 700px) {
+  .cards {
+    flex-direction: column;
+  }
+
+  .filters {
+    flex-direction: column;
+  }
+
+  .filters input,
+  .filters select,
+  .filters button {
+    width: 100%;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    font-size: 14px;
+  }
+
+  th,
+  td {
+    padding: 5px;
+  }
+
+  .bar-row__label {
+    width: 70px;
+  }
+}

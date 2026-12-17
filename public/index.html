@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Планирование бюджета</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Планирование бюджета</h1>
+  </header>
+
+  <main class="container">
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="dashboard">Дашборд</button>
+      <button class="tab-btn" data-tab="history">История</button>
+    </div>
+
+    <section id="dashboard" class="tab-content active">
+      <div class="cards">
+        <div class="card income"><h3>Доходы</h3><p id="total-income">0 ₽</p></div>
+        <div class="card expense"><h3>Расходы</h3><p id="total-expense">0 ₽</p></div>
+        <div class="card balance"><h3>Баланс</h3><p id="total-balance">0 ₽</p></div>
+      </div>
+
+      <h2>Расходы по категориям</h2>
+      <div id="chart" class="bar-chart"></div>
+    </section>
+
+    <section id="history" class="tab-content">
+
+      <form id="filter-form" class="filters">
+        <input type="date" id="f-start" aria-label="Дата начала">
+        <input type="date" id="f-end" aria-label="Дата окончания">
+        <select id="f-type" aria-label="Тип">
+          <option value="">Все типы</option>
+          <option value="income">Доходы</option>
+          <option value="expense">Расходы</option>
+        </select>
+        <button type="submit">Применить</button>
+        <button type="button" id="btn-add">+ Добавить</button>
+      </form>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Дата</th><th>Тип</th><th>Категория</th>
+            <th>Сумма</th><th>Описание</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="transaction-list"></tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <div id="modal" class="modal-overlay" hidden>
+    <div class="modal">
+      <h2 id="modal-title">Транзакция</h2>
+      <form id="transaction-form">
+        <input type="hidden" id="t-id">
+
+        <label>Тип
+          <select id="t-type" required>
+            <option value="income">Доход</option>
+            <option value="expense">Расход</option>
+          </select>
+        </label>
+
+        <label>Сумма (₽)
+          <input type="number" id="t-amount" step="0.01" min="0.01" required>
+        </label>
+
+        <label>Категория
+          <input type="text" id="t-category" required>
+        </label>
+
+        <label>Дата
+          <input type="date" id="t-date" required>
+        </label>
+
+        <label>Описание
+          <textarea id="t-desc" rows="2"></textarea>
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-cancel">Отмена</button>
+          <button type="submit">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
